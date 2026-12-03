@@ -1,8 +1,7 @@
 """Amber Electric - Usages Coordinator."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
-from typing import Any
+from datetime import UTC, datetime, timedelta
 
 from amberelectric import ApiException
 from amberelectric.api import amber_api
@@ -119,7 +118,7 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
                 LOGGER.info(last_stat)
                 last_stat_sum = last_stat["sum"]
                 last_stat_start = datetime.fromtimestamp(
-                    last_stat["start"], timezone.utc
+                    last_stat["start"], UTC
                 )
 
             statistics: list[StatisticData] = []
@@ -169,7 +168,7 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
                 LOGGER.info(last_stat)
                 last_stat_sum = last_stat["sum"]
                 last_stat_start = datetime.fromtimestamp(
-                    last_stat["start"], timezone.utc
+                    last_stat["start"], UTC
                 )
 
             statistics: list[StatisticData] = []
