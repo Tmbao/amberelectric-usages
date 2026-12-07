@@ -1,14 +1,17 @@
 """Amber Electric - Usages Coordinator."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
-from typing import Any
+from datetime import UTC, datetime, timedelta
 
 from amberelectric import ApiException
 from amberelectric.api import amber_api
 from amberelectric.models.channel_type import ChannelType
 from amberelectric.models.usage import Usage
-from homeassistant.components.recorder.models import StatisticData, StatisticMetaData
+from homeassistant.components.recorder.models import (
+    StatisticData,
+    StatisticMeanType,
+    StatisticMetaData,
+)
 from homeassistant.components.recorder.statistics import (
     async_add_external_statistics,
     get_last_statistics,
@@ -18,6 +21,7 @@ from homeassistant.const import CURRENCY_DOLLAR, UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
+from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import DOMAIN, LOGGER
 
@@ -95,11 +99,12 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
             statistic_id = f"{self._usage_statistic_id_prefix}_{channel.lower()}"
             LOGGER.debug(f"Updating {statistic_id}")
             metadata = StatisticMetaData(
-                has_mean=False,
                 has_sum=True,
+                mean_type=StatisticMeanType.NONE,
                 name=f"{self._usage_statistic_id_prefix} - {channel}",
                 source=DOMAIN,
                 statistic_id=statistic_id,
+                unit_class=EnergyConverter.UNIT_CLASS,
                 unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
             )
 
@@ -113,7 +118,7 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
                 LOGGER.info(last_stat)
                 last_stat_sum = last_stat["sum"]
                 last_stat_start = datetime.fromtimestamp(
-                    last_stat["start"], timezone.utc
+                    last_stat["start"], UTC
                 )
 
             statistics: list[StatisticData] = []
@@ -144,11 +149,12 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
             statistic_id = f"{self._cost_statistic_id_prefix}_{channel.lower()}"
             LOGGER.debug(f"Updating {statistic_id}")
             metadata = StatisticMetaData(
-                has_mean=False,
                 has_sum=True,
+                mean_type=StatisticMeanType.NONE,
                 name=f"{self._cost_statistic_id_prefix} - {channel}",
                 source=DOMAIN,
                 statistic_id=statistic_id,
+                unit_class=None,
                 unit_of_measurement=CURRENCY_DOLLAR,
             )
 
@@ -162,7 +168,7 @@ class AmberUsagesCoordinator(DataUpdateCoordinator):
                 LOGGER.info(last_stat)
                 last_stat_sum = last_stat["sum"]
                 last_stat_start = datetime.fromtimestamp(
-                    last_stat["start"], timezone.utc
+                    last_stat["start"], UTC
                 )
 
             statistics: list[StatisticData] = []
