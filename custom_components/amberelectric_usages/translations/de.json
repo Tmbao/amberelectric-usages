@@ -1,0 +1,25 @@
+{
+  "config": {
+    "error": {
+      "invalid_api_token": "Ungültiger API-Schlüssel",
+      "no_site": "Kein Standort angegeben",
+      "unknown_error": "Unerwarteter Fehler"
+    },
+    "step": {
+      "site": {
+        "data": {
+          "site_name": "Standortname",
+          "site_nmi": "NMI des Standorts"
+        },
+        "description": "Wähle die NMI des Standorts aus, den du hinzufügen möchtest"
+      },
+      "user": {
+        "data": {
+          "api_token": "API-Token",
+          "site_id": "Standort-ID"
+        },
+        "description": "Erstelle unter {api_url} einen API-Schlüssel"
+      }
+    }
+  }
+}
